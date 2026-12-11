@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 2 L 8 5 L 0 8 z" fill="#111111"/>
+    </marker>
+    <marker id="a-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 2 L 8 5 L 0 8 z" fill="#1D4E89"/>
+    </marker>
+    <marker id="a-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 2 L 8 5 L 0 8 z" fill="#1B6B3A"/>
+    </marker>
+  </defs>
+  <style>
+    .sec-head { font: 600 12.5px "IBM Plex Serif", Georgia, serif; fill: #111111; }
+    .lbl { font: 400 11.5px "IBM Plex Serif", Georgia, serif; fill: #111111; }
+    .note { font: italic 11.5px "IBM Plex Serif", Georgia, serif; fill: #444444; }
+    .verdict { font: 600 11.5px "IBM Plex Serif", Georgia, serif; }
+    .mono { font: 400 10.8px "SFMono-Regular", Menlo, Consolas, monospace; fill: #111111; }
+    .mono-m { font: 400 10px "SFMono-Regular", Menlo, Consolas, monospace; fill: #444444; }
+    .num { font: 500 11px "SFMono-Regular", Menlo, Consolas, monospace; fill: #111111; }
+  </style>
+  <rect width="820" height="250" fill="#FFFFFF"/>
+  
+  <text x="18" y="36" class="sec-head">3. Qwen2.5-0.5B + LoRA (Part 3 best)</text>
+  <rect x="18" y="56" width="212" height="128" fill="none" stroke="#111111" stroke-width="0.9"/>
+  <text x="28" y="75" class="mono-m">Premise: The managers behind</text>
+  <text x="38" y="90" class="mono-m">the lawyer danced.</text>
+  <text x="28" y="108" class="mono-m">Hypothesis: The lawyer danced.</text>
+  <text x="28" y="129" class="mono">(A) entailment</text>
+  <text x="28" y="144" class="mono">(B) neutral</text>
+  <text x="28" y="159" class="mono">(C) contradiction</text>
+  <text x="28" y="176" class="mono" fill="#1D4E89">Answer: _</text>
+
+  <line x1="231" y1="120" x2="258" y2="120" stroke="#111111" stroke-width="1" marker-end="url(#a)"/>
+  <rect x="264" y="84" width="118" height="72" fill="none" stroke="#111111" stroke-width="1.1"/>
+  <text x="323" y="106" text-anchor="middle" class="lbl">Qwen2.5-0.5B</text>
+  <text x="323" y="124" text-anchor="middle" class="mono-m">LoRA r=32 (q,k,v,o)</text>
+  <text x="323" y="141" text-anchor="middle" class="mono-m">4.3M / 0.87% params</text>
+
+  <line x1="383" y1="104" x2="406" y2="82" stroke="#CCCCCC" stroke-width="1"/>
+  <text x="412" y="84" class="mono-m" fill="#888888" text-decoration="line-through">generate text + parse</text>
+
+  <line x1="383" y1="132" x2="406" y2="148" stroke="#1D4E89" stroke-width="1.1" marker-end="url(#a-acc)"/>
+  <rect x="412" y="124" width="124" height="50" fill="none" stroke="#1D4E89" stroke-width="1.1"/>
+  <text x="474" y="144" text-anchor="middle" class="mono" fill="#1D4E89">1-pass logits:</text>
+  <text x="474" y="162" text-anchor="middle" class="mono" fill="#1D4E89">(A / (B / (C</text>
+
+  <text x="18" y="218" class="note">Bypassing generation fixes formatting, not the shortcuts MNLI rewards.</text>
+  <line x1="555" y1="20" x2="555" y2="232" stroke="#CCCCCC" stroke-width="0.9"/>
+  <text x="575" y="36" class="sec-head">Predicted distribution</text>
+  <text x="575" y="72" class="lbl">Entailment</text>
+  <text x="786" y="72" text-anchor="end" class="num">86.6%</text>
+  <line x1="575" y1="83" x2="740" y2="83" stroke="#E5E5E5" stroke-width="7"/>
+  <line x1="575" y1="83" x2="717.9" y2="83" stroke="#A61C1C" stroke-width="7"/>
+  <text x="575" y="116" class="lbl">Neutral</text>
+  <text x="786" y="116" text-anchor="end" class="num">4.5%</text>
+  <line x1="575" y1="127" x2="740" y2="127" stroke="#E5E5E5" stroke-width="7"/>
+  <line x1="575" y1="127" x2="582.4" y2="127" stroke="#BBBBBB" stroke-width="7"/>
+  <text x="575" y="160" class="lbl">Contradiction</text>
+  <text x="786" y="160" text-anchor="end" class="num">8.9%</text>
+  <line x1="575" y1="171" x2="740" y2="171" stroke="#E5E5E5" stroke-width="7"/>
+  <line x1="575" y1="171" x2="589.7" y2="171" stroke="#BBBBBB" stroke-width="7"/>
+  <text x="575" y="218" class="verdict" fill="#A61C1C">Entailment (86.6%): wrong</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" width="820" height="250">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 2 L 8 5 L 0 8 z" fill="#111111"/>
+    </marker>
+    <marker id="a-acc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 2 L 8 5 L 0 8 z" fill="#1D4E89"/>
+    </marker>
+    <marker id="a-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 2 L 8 5 L 0 8 z" fill="#1B6B3A"/>
+    </marker>
+  </defs>
+  <style>
+    .sec-head { font: 600 12.5px "IBM Plex Serif", Georgia, serif; fill: #111111; }
+    .lbl { font: 400 11.5px "IBM Plex Serif", Georgia, serif; fill: #111111; }
+    .note { font: italic 11.5px "IBM Plex Serif", Georgia, serif; fill: #444444; }
+    .verdict { font: 600 11.5px "IBM Plex Serif", Georgia, serif; }
+    .mono { font: 400 10.8px "SFMono-Regular", Menlo, Consolas, monospace; fill: #111111; }
+    .mono-m { font: 400 10px "SFMono-Regular", Menlo, Consolas, monospace; fill: #444444; }
+    .num { font: 500 11px "SFMono-Regular", Menlo, Consolas, monospace; fill: #111111; }
+  </style>
+  <rect width="820" height="250" fill="#FFFFFF"/>
+  
+  <text x="18" y="36" class="sec-head">2. Frozen GloVe 840B + BiLSTM-max (Part 2 best)</text>
+  <rect x="18" y="56" width="295" height="24" fill="none" stroke="#111111" stroke-width="0.9"/>
+  <text x="165" y="72" text-anchor="middle" class="mono">The managers behind the lawyer danced</text>
+  <line x1="165" y1="80" x2="165" y2="95" stroke="#111111" stroke-width="0.9" marker-end="url(#a)"/>
+  <rect x="18" y="98" width="295" height="24" fill="none" stroke="#1D4E89" stroke-width="1.1"/>
+  <text x="165" y="114" text-anchor="middle" class="mono" fill="#1D4E89">GloVe 300d → ⇄ BiLSTM (256) → max-pool</text>
+
+  <rect x="18" y="140" width="184" height="24" fill="none" stroke="#111111" stroke-width="0.9"/>
+  <text x="110" y="156" text-anchor="middle" class="mono">The lawyer danced</text>
+  <line x1="110" y1="164" x2="110" y2="177" stroke="#111111" stroke-width="0.9" marker-end="url(#a)"/>
+  <rect x="18" y="180" width="184" height="24" fill="none" stroke="#1D4E89" stroke-width="1.1"/>
+  <text x="110" y="196" text-anchor="middle" class="mono" fill="#1D4E89">⇄ BiLSTM (256) → max-pool</text>
+
+  <line x1="314" y1="110" x2="368" y2="138" stroke="#111111" stroke-width="1" marker-end="url(#a)"/>
+  <text x="345" y="118" class="mono">u</text>
+  <line x1="203" y1="192" x2="368" y2="162" stroke="#111111" stroke-width="1" marker-end="url(#a)"/>
+  <text x="285" y="188" class="mono">v</text>
+
+  <rect x="374" y="118" width="148" height="66" fill="none" stroke="#111111" stroke-width="1.1"/>
+  <text x="448" y="139" text-anchor="middle" class="mono">[u, v, |u−v|, u⊙v]</text>
+  <text x="448" y="157" text-anchor="middle" class="mono-m">128 ReLU + dropout</text>
+  <text x="448" y="173" text-anchor="middle" class="mono-m">→ softmax(3)</text>
+  <line x1="523" y1="151" x2="544" y2="151" stroke="#111111" stroke-width="1" marker-end="url(#a)"/>
+  <text x="18" y="226" class="note">Reads word order into separate vectors, yet MNLI training keeps the shortcut.</text>
+  <line x1="555" y1="20" x2="555" y2="232" stroke="#CCCCCC" stroke-width="0.9"/>
+  <text x="575" y="36" class="sec-head">Predicted distribution</text>
+  <text x="575" y="72" class="lbl">Entailment</text>
+  <text x="786" y="72" text-anchor="end" class="num">97.3%</text>
+  <line x1="575" y1="83" x2="740" y2="83" stroke="#E5E5E5" stroke-width="7"/>
+  <line x1="575" y1="83" x2="735.6" y2="83" stroke="#A61C1C" stroke-width="7"/>
+  <text x="575" y="116" class="lbl">Neutral</text>
+  <text x="786" y="116" text-anchor="end" class="num">1.6%</text>
+  <line x1="575" y1="127" x2="740" y2="127" stroke="#E5E5E5" stroke-width="7"/>
+  <line x1="575" y1="127" x2="577.6" y2="127" stroke="#BBBBBB" stroke-width="7"/>
+  <text x="575" y="160" class="lbl">Contradiction</text>
+  <text x="786" y="160" text-anchor="end" class="num">1.1%</text>
+  <line x1="575" y1="171" x2="740" y2="171" stroke="#E5E5E5" stroke-width="7"/>
+  <line x1="575" y1="171" x2="576.9" y2="171" stroke="#BBBBBB" stroke-width="7"/>
+  <text x="575" y="218" class="verdict" fill="#A61C1C">Entailment (97.3%): wrong</text>
+</svg>
